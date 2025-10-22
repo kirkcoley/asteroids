@@ -1,6 +1,7 @@
 import sys
 import pygame
 from constants import *
+from circleshape import CircleShape
 from player import Player
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
@@ -19,7 +20,7 @@ def main():
     Player.containers = (updatable, drawable)
     Asteroid.containers = (asteroids, updatable, drawable)
     AsteroidField.containers = updatable
-    Shot.containers = (updatable, drawable)
+    Shot.containers = (shots, updatable, drawable)
 
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2, PLAYER_RADIUS)
     asteroidfield = AsteroidField()
@@ -37,6 +38,11 @@ def main():
             if a.detect_collisions(player):
                 print("Game over!")
                 sys.exit()
+
+            for s in shots:
+                if a.detect_collisions(s):
+                    a.split()
+                    s.kill()
 
         screen.fill((0, 0, 0))
         for o in drawable:
